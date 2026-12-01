@@ -75,7 +75,7 @@ function AdminAppInner({ email, userId }: AdminAppProps) {
             </span>
           </Link>
 
-          <nav className="ml-2 flex items-center gap-1 rounded-xl border border-line bg-surface p-1" aria-label="Admin sections">
+          <nav className="ml-1 flex min-w-0 items-center gap-1 rounded-xl border border-line bg-surface p-1 sm:ml-2" aria-label="Admin sections">
             {TABS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
@@ -83,23 +83,32 @@ function AdminAppInner({ email, userId }: AdminAppProps) {
                 onClick={() => setParams({ tab: id === "products" ? null : id, edit: null, new: null })}
                 aria-current={tab === id ? "page" : undefined}
                 className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm font-medium transition-colors",
+                  "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors sm:px-3",
                   tab === id ? "bg-ink text-white" : "text-ink-soft hover:text-ink",
                 )}
               >
-                <Icon size={15} />
+                <Icon size={15} className="hidden min-[380px]:block" />
                 {label}
               </button>
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <Link
               href="/"
               target="_blank"
               className="hidden h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-ink-soft hover:text-ink md:inline-flex"
             >
               View site <ExternalLink size={14} />
+            </Link>
+            <Link
+              href="/"
+              target="_blank"
+              aria-label="View site"
+              title="View site"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink-soft hover:text-ink max-[359px]:hidden md:hidden"
+            >
+              <ExternalLink size={16} />
             </Link>
             <span
               className="hidden max-w-[12rem] truncate rounded-lg bg-surface px-3 py-1.5 text-xs text-ink-soft ring-1 ring-line lg:block"
@@ -111,7 +120,7 @@ function AdminAppInner({ email, userId }: AdminAppProps) {
               type="button"
               onClick={signOut}
               disabled={signingOut}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-ink-soft transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+              className="inline-flex h-10 min-w-10 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-ink-soft transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50 sm:h-9 sm:px-3"
               title="Sign out"
             >
               <LogOut size={15} />

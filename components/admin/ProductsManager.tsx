@@ -141,7 +141,7 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
             className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink focus:outline-none"
           />
         </label>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex">
           <label className="sr-only" htmlFor="cat-filter">
             Category
           </label>
@@ -149,7 +149,7 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
             id="cat-filter"
             value={category}
             onChange={(e) => setCategory(e.target.value as ProductCategory | "all")}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 text-sm text-ink focus:border-ink focus:outline-none lg:w-52 lg:flex-none"
+            className="h-11 w-full min-w-0 rounded-xl border border-line bg-surface px-3 text-sm text-ink focus:border-ink focus:outline-none sm:w-auto sm:flex-1 lg:w-52 lg:flex-none"
           >
             <option value="all">All categories</option>
             {PRODUCT_CATEGORIES.map((c) => (
@@ -158,7 +158,11 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
               </option>
             ))}
           </select>
-          <div className="flex h-11 shrink-0 rounded-xl border border-line bg-surface p-1" role="group" aria-label="Status">
+          <div
+            className="order-last col-span-2 flex h-11 rounded-xl border border-line bg-surface p-1 sm:order-none sm:shrink-0"
+            role="group"
+            aria-label="Status"
+          >
             {(["all", "live", "hidden"] as const).map((s) => (
               <button
                 key={s}
@@ -166,7 +170,7 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
                 onClick={() => setStatus(s)}
                 aria-pressed={status === s}
                 className={cn(
-                  "rounded-lg px-3 text-sm font-medium capitalize transition-colors",
+                  "flex-1 rounded-lg px-3 text-sm font-medium capitalize transition-colors sm:flex-none",
                   status === s ? "bg-ink text-white" : "text-ink-soft hover:text-ink",
                 )}
               >
@@ -222,14 +226,14 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
               <li
                 key={p.id}
                 className={cn(
-                  "group flex items-center gap-3 p-3 transition-colors hover:bg-paper/60 sm:gap-4 sm:px-4",
+                  "group flex flex-wrap items-center gap-x-3 gap-y-2 p-3 transition-colors hover:bg-paper/60 sm:flex-nowrap sm:gap-4 sm:px-4",
                   !p.is_active && "bg-paper/40",
                 )}
               >
                 <button
                   type="button"
                   onClick={() => onOpenEditor(p.id)}
-                  className="flex min-w-0 flex-1 items-center gap-3 text-left sm:gap-4"
+                  className="flex min-w-0 flex-1 basis-full items-center gap-3 text-left sm:basis-auto sm:gap-4"
                 >
                   <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-paper-2">
                     {p.image_url ? (
@@ -251,9 +255,9 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
                   </span>
                 </button>
 
-                <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                <div className="flex w-full items-center justify-between gap-1 border-t border-line/70 pt-2 sm:w-auto sm:shrink-0 sm:justify-start sm:gap-2 sm:border-0 sm:pt-0">
                   <label className="flex items-center gap-2 pr-1 sm:pr-2" title={p.is_active ? "Live on site — click to hide" : "Hidden — click to publish"}>
-                    <span className={cn("hidden text-xs font-medium sm:inline", p.is_active ? "text-wa-deep" : "text-ink-mute")}>
+                    <span className={cn("order-last text-xs font-medium sm:order-none", p.is_active ? "text-wa-deep" : "text-ink-mute")}>
                       {p.is_active ? "Live" : "Hidden"}
                     </span>
                     <Switch
@@ -266,33 +270,34 @@ export function ProductsManager({ editId, creating, onOpenEditor, onCloseEditor 
 
                   {confirmDeleteId === p.id ? (
                     <span className="flex items-center gap-1">
+                      <span className="mr-1 text-xs text-ink-soft sm:hidden">Delete?</span>
                       <button
                         type="button"
                         onClick={() => remove(p)}
-                        className="h-8 rounded-lg bg-red-600 px-3 text-xs font-semibold text-white hover:bg-red-700"
+                        className="h-10 rounded-lg bg-red-600 px-3 text-xs font-semibold text-white hover:bg-red-700 sm:h-8"
                       >
                         Delete
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="h-8 rounded-lg px-2.5 text-xs font-semibold text-ink-soft hover:bg-paper-2"
+                        className="h-10 rounded-lg px-2.5 text-xs font-semibold text-ink-soft hover:bg-paper-2 sm:h-8"
                       >
                         Cancel
                       </button>
                     </span>
                   ) : (
-                    <>
-                      <IconButton label="Edit" onClick={() => onOpenEditor(p.id)} className="hidden sm:flex">
+                    <span className="flex items-center gap-1">
+                      <IconButton label="Edit" onClick={() => onOpenEditor(p.id)}>
                         <Pencil size={15} />
                       </IconButton>
-                      <IconButton label="View on site" href={`/products/${p.id}`} className="hidden sm:flex">
+                      <IconButton label="View on site" href={`/products/${p.id}`}>
                         <ExternalLink size={15} />
                       </IconButton>
                       <IconButton label="Delete" onClick={() => setConfirmDeleteId(p.id)} danger>
                         <Trash2 size={15} />
                       </IconButton>
-                    </>
+                    </span>
                   )}
                 </div>
               </li>
@@ -329,7 +334,7 @@ function IconButton({
   children: React.ReactNode;
 }) {
   const cls = cn(
-    "flex h-9 w-9 items-center justify-center rounded-lg text-ink-mute transition-colors",
+    "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-ink-mute transition-colors sm:h-9 sm:w-9",
     danger ? "hover:bg-red-50 hover:text-red-600" : "hover:bg-paper-2 hover:text-ink",
     className,
   );

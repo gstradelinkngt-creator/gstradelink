@@ -193,9 +193,20 @@ export const Navbar = () => {
             <span className="lg:hidden">Call</span>
           </a>
           {isAdmin ? (
-            <Link href="/admin" className="btn-ink hidden h-10 px-4 text-sm md:inline-flex">
-              <LayoutDashboard size={15} /> Manage products
-            </Link>
+            <>
+              <Link href="/admin" className="btn-ink hidden h-10 px-4 text-sm md:inline-flex">
+                <LayoutDashboard size={15} /> Manage products
+              </Link>
+              {/* Compact admin shortcut on phones */}
+              <Link
+                href="/admin"
+                aria-label="Manage products"
+                title="Manage products"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-white md:hidden"
+              >
+                <LayoutDashboard size={18} />
+              </Link>
+            </>
           ) : (
             <Link href="/contact" className="btn-ink hidden h-10 px-4 text-sm md:inline-flex">
               Get a quote

@@ -302,7 +302,7 @@ export function ProductEditor({ product, onClose, onSaved }: ProductEditorProps)
           </label>
         </div>
 
-        <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-line bg-surface p-4 sm:flex-row sm:justify-end">
+        <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-line bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:justify-end">
           <button type="button" onClick={requestClose} className="btn-line h-11 px-5 text-sm">
             Cancel
           </button>
