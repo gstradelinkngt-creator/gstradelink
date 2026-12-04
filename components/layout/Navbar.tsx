@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, LayoutDashboard, LogOut, Menu, Phone, Shield, X } from "lucide-react";
+import { ChevronDown, LayoutDashboard, LogIn, LogOut, Menu, Phone, Shield, X } from "lucide-react";
 import { cn, getStoreOpenState } from "@/lib/utils";
 import { supabase } from "@/lib/supabase";
 import { PRODUCT_CATEGORIES, CATEGORY_ADMIN_LABELS } from "@/lib/categories";
@@ -84,6 +84,7 @@ export const Navbar = () => {
   const handleSignOut = async () => {
     await supabase.auth.signOut();
     setUserMenuOpen(false);
+    setMenuOpen(false);
     router.refresh();
   };
 
@@ -99,15 +100,15 @@ export const Navbar = () => {
           : "border-transparent bg-paper",
       )}
     >
-      <nav className="container-site flex h-16 items-center justify-between gap-6 md:h-[72px]" aria-label="Main">
+      <nav className="container-site flex h-16 items-center justify-between gap-3 sm:gap-6 md:h-[72px]" aria-label="Main">
         {/* Logo */}
-        <Link href="/" className="group flex items-center gap-3" aria-label="GSTradeLink home">
-          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-line bg-white p-1 transition-transform duration-300 group-hover:-rotate-3">
+        <Link href="/" className="group flex min-w-0 items-center gap-2.5 sm:gap-3" aria-label="GSTradeLink home">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-white p-1 transition-transform duration-300 group-hover:-rotate-3">
             <Image src="/logo.png" alt="" width={40} height={40} className="h-full w-full object-contain" priority />
           </span>
-          <span className="leading-none">
-            <span className="block font-display text-[1.15rem] font-bold tracking-tight text-ink">GSTradeLink</span>
-            <span className="mt-1 block font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ink-mute">
+          <span className="min-w-0 leading-none">
+            <span className="block truncate font-display text-[1.05rem] sm:text-[1.15rem] font-bold tracking-tight text-ink">GSTradeLink</span>
+            <span className="mt-1 block truncate font-mono text-[0.62rem] uppercase tracking-[0.14em] text-ink-mute">
               Weighing · Chitwan
             </span>
           </span>
@@ -186,7 +187,7 @@ export const Navbar = () => {
         </ul>
 
         {/* Right side */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <StoreStatus open={storeOpen} className="hidden xl:inline-flex" />
           <a href={SITE.phoneHref} className="btn-line hidden h-10 px-4 text-sm md:inline-flex">
             <Phone size={15} /> <span className="hidden lg:inline">{SITE.phoneDisplay}</span>
@@ -213,8 +214,24 @@ export const Navbar = () => {
             </Link>
           )}
 
+          {!user && (
+            <>
+              <Link href="/admin/login" className="btn-line hidden h-10 px-4 text-sm md:inline-flex">
+                <LogIn size={15} /> Sign in
+              </Link>
+              <Link
+                href="/admin/login"
+                aria-label="Sign in"
+                title="Sign in"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink md:hidden"
+              >
+                <LogIn size={18} />
+              </Link>
+            </>
+          )}
+
           {user && (
-            <div className="relative">
+            <div className="relative hidden md:block">
               <button
                 type="button"
                 onClick={(e) => {
@@ -345,7 +362,26 @@ export const Navbar = () => {
                 </ul>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 border-t border-line p-5">
+              <div className="border-t border-line px-5 pt-4">
+                {user ? (
+                  <div className="flex items-center gap-3">
+                    <p className="min-w-0 flex-1 truncate text-sm text-ink-soft">{user.email}</p>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl px-3 text-sm font-medium text-ink-soft hover:bg-red-50 hover:text-red-600"
+                    >
+                      <LogOut size={16} /> Sign out
+                    </button>
+                  </div>
+                ) : (
+                  <Link href="/admin/login" className="btn-line h-12 w-full text-sm">
+                    <LogIn size={16} /> Sign in
+                  </Link>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
                 <a href={SITE.phoneHref} className="btn-line h-12 text-sm">
                   <Phone size={16} /> Call
                 </a>
